@@ -228,6 +228,22 @@
   .pics img:nth-child(even) { transform: rotate(2deg); }
   .pics img:hover { transform: rotate(0) scale(1.04); }
 
+  /* ---------- cartas en pergamino ---------- */
+  .pergaminos { columns: 1; column-gap: 22px; max-width: 420px; margin-inline: auto; }
+  @media (min-width: 700px) { .pergaminos { columns: 2; max-width: none; } }
+  @media (min-width: 1000px) { .pergaminos { columns: 3; } }
+  .pergaminos a { display: block; break-inside: avoid; margin-bottom: 22px; transition: transform .3s ease; }
+  .pergaminos a:hover { transform: translateY(-4px) rotate(-.6deg); }
+  .pergaminos img { width: 100%; height: auto; filter: drop-shadow(0 10px 18px rgba(173, 20, 87, .18)); }
+
+  /* ---------- lo que me recuerda a ti ---------- */
+  .recuerdos { columns: 2; column-gap: 14px; }
+  @media (min-width: 760px) { .recuerdos { columns: 3; column-gap: 20px; } }
+  .recuerdo { display: block; break-inside: avoid; margin-bottom: 14px; padding: 8px; border-radius: 20px; }
+  @media (min-width: 760px) { .recuerdo { margin-bottom: 20px; } }
+  .recuerdo img, .recuerdo video { width: 100%; height: auto; display: block; border-radius: 14px; }
+  .recuerdo video { aspect-ratio: 9 / 16; object-fit: cover; background: #2b1a1f; }
+
   /* ---------- estos días ---------- */
   .fecha {
     background: var(--rose-soft); color: var(--rose-deep);
@@ -238,6 +254,8 @@
   .estos > div { display: grid; gap: 12px; justify-items: center; }
   @media (min-width: 820px) { .estos > div { justify-items: start; } }
   .dias { margin-top: 44px; row-gap: 44px; }
+  .carta-dia { display: block; background: #fff6f3; }
+  .carta-dia img { width: 100%; max-height: 640px; object-fit: contain; }
   .captura { padding: 10px; width: min(360px, 100%); border-radius: 34px; }
   .captura img { width: 100%; border-radius: 26px; }
   .chat { display: grid; gap: 10px; }
@@ -314,9 +332,10 @@
         <p class="sin-importar">sin importarme nada</p>
         <div class="stats">
           <span><b>22</b> diapositivas</span>
-          <span><b>6</b> videos</span>
-          <span><b>1</b> carta</span>
-          <span><b>1</b> QR</span>
+          <span><b>13</b> videos</span>
+          <span><b>12</b> cartas</span>
+          <span><b>2</b> QR</span>
+          <span><b>1</b> calendario</span>
           <span><b>6</b> detalles</span>
           <span><b>8</b> deberes</span>
           <span><b>1</b> plan de trabajo</span>
@@ -337,10 +356,13 @@
   <div class="index">
     <nav>
       <a href="#estos-dias">Estos días</a>
+      <a href="#cartas">Cartas</a>
+      <a href="#adviento">Adviento</a>
       <a href="#presentacion">Presentación</a>
       <a href="#video">Video</a>
       <a href="#carta">Carta</a>
       <a href="#detalles">Detalles</a>
+      <a href="#recuerdos">Recuerdos</a>
       <a href="#deberes">Deberes</a>
       <a href="#plan">Plan de trabajo</a>
     </nav>
@@ -393,15 +415,88 @@
             <video src="media/dias/dia-27-nov.mp4" poster="media/dias/dia-27-nov.jpg" controls playsinline preload="none"></video>
           </div>
         </div>
+        <div class="reveal">
+          <span class="fecha">28 de noviembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-28-nov.mp4" poster="media/dias/dia-28-nov.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">29 de noviembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-29-nov.mp4" poster="media/dias/dia-29-nov.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">30 de noviembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-30-nov.mp4" poster="media/dias/dia-30-nov.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">1 de diciembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-01-dic.mp4" poster="media/dias/dia-01-dic.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">2 de diciembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-02-dic.mp4" poster="media/dias/dia-02-dic.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">3 de diciembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-03-dic.mp4" poster="media/dias/dia-03-dic.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 02 Presentación ===== -->
-  <section class="block" id="presentacion">
+  <!-- ===== 02 Las cartas ===== -->
+  <section class="block" id="cartas">
     <div class="wrap">
       <div class="head reveal">
         <span class="num">02</span>
+        <h2>Las cartas de cada día</h2>
+        <p>Un pergamino por cada fecha. Tócalo para verlo en grande.</p>
+      </div>
+      <div class="pergaminos" id="pergaminos"></div>
+      <div class="btns reveal">
+        <a class="btn" href="docs/cartas-por-fecha.pdf" target="_blank">Abrir las cartas para imprimir</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 Nuestro Adviento ===== -->
+  <section class="block" id="adviento">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="num">03</span>
+        <h2>Nuestro Adviento</h2>
+        <p>Una puertita para cada día de diciembre, hasta Nochebuena.</p>
+      </div>
+      <div class="card qr-box reveal">
+        <img src="media/qr-adviento.jpg" alt="Tarjeta con QR: Nuestro Adviento, 24 puertitas, una por día hasta Nochebuena" loading="lazy">
+        <div>
+          <span class="num">EL CALENDARIO</span>
+          <h3>24 puertitas, una por día</h3>
+          <p>Cada día se abre una nueva. Escanea la tarjeta o tócalo aquí para abrir la de hoy.</p>
+          <div class="btns">
+            <a class="btn" href="https://sanchezstemoyo2003-eng.github.io/adviento-4313e08b/" target="_blank" rel="noopener">🎁 Abrir el calendario</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 Presentación ===== -->
+  <section class="block" id="presentacion">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="num">04</span>
         <h2>La presentación</h2>
         <p>Veintidós diapositivas con nuestras fotos, hechas solo para ti. Con su canción de Mon Laferte.</p>
       </div>
@@ -430,11 +525,11 @@
     </div>
   </section>
 
-  <!-- ===== 03 Video ===== -->
+  <!-- ===== 05 Video ===== -->
   <section class="block" id="video">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">03</span>
+        <span class="num">05</span>
         <h2>El video</h2>
         <p>Nuestras fotos, una por una, al ritmo de la canción.</p>
       </div>
@@ -454,11 +549,11 @@
     </div>
   </section>
 
-  <!-- ===== 04 Carta y QR ===== -->
+  <!-- ===== 06 Carta y QR ===== -->
   <section class="block" id="carta">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">04</span>
+        <span class="num">06</span>
         <h2>La carta</h2>
         <p>Una carta para tu día del debate.</p>
       </div>
@@ -473,11 +568,11 @@
     </div>
   </section>
 
-  <!-- ===== 05 Lo que he comprado y lo que subiste ===== -->
+  <!-- ===== 07 Lo que he comprado y lo que subiste ===== -->
   <section class="block" id="detalles">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">05</span>
+        <span class="num">07</span>
         <h2>Lo que he comprado por ti y lo que has subido en mi IG</h2>
       </div>
       <div class="detalles">
@@ -498,11 +593,35 @@
     </div>
   </section>
 
-  <!-- ===== 06 Deberes ===== -->
+  <!-- ===== 08 Lo que me recuerda a ti ===== -->
+  <section class="block" id="recuerdos">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="num">08</span>
+        <h2>Lo que me recuerda a ti</h2>
+        <p>Nuestros mensajes, nuestras palabras y mi lugar favorito.</p>
+      </div>
+      <div class="recuerdos">
+        <div class="card recuerdo reveal">
+          <video src="media/recuerdos/historia-rosa.mp4" poster="media/recuerdos/historia-rosa.jpg" controls playsinline preload="none"></video>
+        </div>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_03.webp" target="_blank"><img src="media/recuerdos/recuerdo_03.webp" alt="" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_01.webp" target="_blank"><img src="media/recuerdos/recuerdo_01.webp" alt="" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_02.webp" target="_blank"><img src="media/recuerdos/recuerdo_02.webp" alt="" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_04.webp" target="_blank"><img src="media/recuerdos/recuerdo_04.webp" alt="" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_05.webp" target="_blank"><img src="media/recuerdos/recuerdo_05.webp" alt="" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_06.webp" target="_blank"><img src="media/recuerdos/recuerdo_06.webp" alt="" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_07.webp" target="_blank"><img src="media/recuerdos/recuerdo_07.webp" alt="" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_08.webp" target="_blank"><img src="media/recuerdos/recuerdo_08.webp" alt="" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 09 Deberes ===== -->
   <section class="block" id="deberes">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">06</span>
+        <span class="num">09</span>
         <h2>Los deberes</h2>
         <p>Tus evaluaciones de 3ro Técnico A, unidad 1 y unidad 2.</p>
       </div>
@@ -553,11 +672,11 @@
     </div>
   </section>
 
-  <!-- ===== 07 Plan de trabajo ===== -->
+  <!-- ===== 10 Plan de trabajo ===== -->
   <section class="block" id="plan">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">07</span>
+        <span class="num">10</span>
         <h2>El plan de trabajo</h2>
         <p>Para tu candidatura al Consejo Estudiantil.</p>
       </div>
@@ -668,6 +787,18 @@
     img.src = src; img.alt = ''; img.loading = 'lazy';
     rows[k].appendChild(img);
   }));
+
+  // ---------- cartas en pergamino (una por fecha; la del 28 es alta) ----------
+  const CARTAS = [['23-nov', '23 de noviembre'], ['24-nov', '24 de noviembre'], ['25-nov', '25 de noviembre'],
+    ['26-nov', '26 de noviembre'], ['27-nov', '27 de noviembre'], ['28-nov', '28 de noviembre'], ['29-nov', '29 de noviembre'],
+    ['30-nov', '30 de noviembre'], ['01-dic', '1 de diciembre'], ['02-dic', '2 de diciembre'], ['03-dic', '3 de diciembre']];
+  const perg = document.getElementById('pergaminos');
+  CARTAS.forEach(([archivo, fecha]) => {
+    const a = document.createElement('a');
+    a.href = 'media/cartas/carta-' + archivo + '.webp'; a.target = '_blank'; a.className = 'reveal';
+    a.innerHTML = '<img src="media/cartas/carta-' + archivo + '.webp" alt="Carta del ' + fecha + '" loading="lazy">';
+    perg.appendChild(a);
+  });
 
   // ---------- aparecer al hacer scroll + índice activo ----------
   const io = new IntersectionObserver(es => es.forEach(e => {
