@@ -246,6 +246,13 @@
   .recuerdo img, .recuerdo video { width: 100%; height: auto; display: block; border-radius: 14px; }
   .recuerdo video { aspect-ratio: 9 / 16; object-fit: cover; background: #2b1a1f; }
 
+  /* ---------- los mensajes que te escribía ---------- */
+  .head.largo { max-width: 760px; }
+  .largo h2 { font-size: clamp(31px, 6.2vw, 44px); line-height: 1.14; text-wrap: balance; }
+  .mensajes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .mensajes .recuerdo { margin: 0; }
+  @media (min-width: 760px) { .mensajes { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+
   /* ---------- estos días ---------- */
   .fecha {
     background: var(--rose-soft); color: var(--rose-deep);
@@ -361,7 +368,7 @@
         <p class="sin-importar">sin importarme nada</p>
         <div class="stats">
           <span><b>22</b> diapositivas</span>
-          <span><b>13</b> videos</span>
+          <span><b>20</b> videos</span>
           <span><b>12</b> cartas</span>
           <span><b>2</b> QR</span>
           <span><b>1</b> calendario</span>
@@ -386,6 +393,7 @@
     <nav>
       <a href="#estos-dias">Estos días</a>
       <a href="#recuerdos">Recuerdos</a>
+      <a href="#mensajes">Mensajes</a>
       <a href="#cartas">Cartas</a>
       <a href="#adviento">Adviento</a>
       <a href="#presentacion">Presentación</a>
@@ -480,6 +488,48 @@
             <video src="media/dias/dia-03-dic.mp4" poster="media/dias/dia-03-dic.jpg" controls playsinline preload="none"></video>
           </div>
         </div>
+        <div class="reveal">
+          <span class="fecha">4 de diciembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-04-dic.mp4" poster="media/dias/dia-04-dic.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">5 de diciembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-05-dic.mp4" poster="media/dias/dia-05-dic.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">8 y 9 de diciembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-08-09-dic.mp4" poster="media/dias/dia-08-09-dic.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">10 y 11 de diciembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-10-11-dic.mp4" poster="media/dias/dia-10-11-dic.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">Semana del 12 al 18 de diciembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-12-18-dic.mp4" poster="media/dias/dia-12-18-dic.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">Del 18 al 21 de diciembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-18-21-dic.mp4" poster="media/dias/dia-18-21-dic.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="fecha">22 de diciembre</span>
+          <div class="card phone">
+            <video src="media/dias/dia-22-dic.mp4" poster="media/dias/dia-22-dic.jpg" controls playsinline preload="none"></video>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -504,6 +554,12 @@
         <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_06.webp" target="_blank"><img src="media/recuerdos/recuerdo_06.webp" alt="" loading="lazy"></a>
         <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_07.webp" target="_blank"><img src="media/recuerdos/recuerdo_07.webp" alt="" loading="lazy"></a>
         <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_08.webp" target="_blank"><img src="media/recuerdos/recuerdo_08.webp" alt="" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_09.webp" target="_blank"><img src="media/recuerdos/recuerdo_09.webp" alt="Una rosa blanca y una rosa azul con nuestras iniciales" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_10.webp" target="_blank"><img src="media/recuerdos/recuerdo_10.webp" alt="Ramo de rosas azules y blancas: Quiero que bailemos juntos" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_11.webp" target="_blank"><img src="media/recuerdos/recuerdo_11.webp" alt="La bolsa de regalo por dentro, con la rosa, los dulces y la carta" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_12.webp" target="_blank"><img src="media/recuerdos/recuerdo_12.webp" alt="La bolsa de regalo: No me dejes solo" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_13.webp" target="_blank"><img src="media/recuerdos/recuerdo_13.webp" alt="La calle del cruce del tren: What if?" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/recuerdos/recuerdo_14.webp" target="_blank"><img src="media/recuerdos/recuerdo_14.webp" alt="Una rosa roja sobre la mochila: Mi rosa" loading="lazy"></a>
       </div>
       <div class="card qr-box hoja-fotos reveal">
         <a href="media/recuerdos/hoja-fotos-a4.jpg" target="_blank"><img src="media/recuerdos/hoja-fotos-a4.jpg" width="1500" height="2122" alt="Hoja A4 con 26 fotos de Jerson para recortar" loading="lazy"></a>
@@ -518,11 +574,30 @@
     </div>
   </section>
 
-  <!-- ===== 03 Las cartas ===== -->
+  <!-- ===== 03 Los mensajes que te escribía ===== -->
+  <section class="block" id="mensajes">
+    <div class="wrap">
+      <div class="head largo reveal">
+        <span class="num">03</span>
+        <h2>Te escribía y te pensaba en todo momento, y lo hacía para que en algún momento veas que nunca dejé de pensar en ti</h2>
+      </div>
+      <!-- de la más antigua a la más nueva -->
+      <div class="mensajes">
+        <a class="card recuerdo reveal" href="media/mensajes/mensaje_01.webp" target="_blank"><img src="media/mensajes/mensaje_01.webp" width="900" height="1377" alt="Mensajes del 24 de mayo y el 28 de junio" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/mensajes/mensaje_02.webp" target="_blank"><img src="media/mensajes/mensaje_02.webp" width="900" height="1236" alt="Mensajes del 21 de octubre y el 24 de noviembre" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/mensajes/mensaje_03.webp" target="_blank"><img src="media/mensajes/mensaje_03.webp" width="900" height="1274" alt="Mensajes del 29 de noviembre" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/mensajes/mensaje_04.webp" target="_blank"><img src="media/mensajes/mensaje_04.webp" width="900" height="1449" alt="Mensajes del 4 de diciembre" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/mensajes/mensaje_05.webp" target="_blank"><img src="media/mensajes/mensaje_05.webp" width="900" height="1467" alt="Mensajes del 7 de diciembre" loading="lazy"></a>
+        <a class="card recuerdo reveal" href="media/mensajes/mensaje_06.webp" target="_blank"><img src="media/mensajes/mensaje_06.webp" width="900" height="1467" alt="Mensajes del 8 de diciembre" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 Las cartas ===== -->
   <section class="block" id="cartas">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">03</span>
+        <span class="num">04</span>
         <h2>Las cartas de cada día</h2>
         <p>Un pergamino por cada fecha. Tócalo para verlo en grande.</p>
       </div>
@@ -533,11 +608,11 @@
     </div>
   </section>
 
-  <!-- ===== 04 Nuestro Adviento ===== -->
+  <!-- ===== 05 Nuestro Adviento ===== -->
   <section class="block" id="adviento">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">04</span>
+        <span class="num">05</span>
         <h2>Nuestro Adviento</h2>
         <p>Una puertita para cada día de diciembre, hasta Nochebuena.</p>
       </div>
@@ -555,11 +630,11 @@
     </div>
   </section>
 
-  <!-- ===== 05 Presentación ===== -->
+  <!-- ===== 06 Presentación ===== -->
   <section class="block" id="presentacion">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">05</span>
+        <span class="num">06</span>
         <h2>La presentación</h2>
         <p>Veintidós diapositivas con nuestras fotos, hechas solo para ti. Con su canción de Mon Laferte.</p>
       </div>
@@ -588,11 +663,11 @@
     </div>
   </section>
 
-  <!-- ===== 06 Video ===== -->
+  <!-- ===== 07 Video ===== -->
   <section class="block" id="video">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">06</span>
+        <span class="num">07</span>
         <h2>El video</h2>
         <p>Nuestras fotos, una por una, al ritmo de la canción.</p>
       </div>
@@ -612,11 +687,11 @@
     </div>
   </section>
 
-  <!-- ===== 07 Carta y QR ===== -->
+  <!-- ===== 08 Carta y QR ===== -->
   <section class="block" id="carta">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">07</span>
+        <span class="num">08</span>
         <h2>La carta</h2>
         <p>Una carta para tu día del debate.</p>
       </div>
@@ -631,11 +706,11 @@
     </div>
   </section>
 
-  <!-- ===== 08 Lo que he comprado y lo que subiste ===== -->
+  <!-- ===== 09 Lo que he comprado y lo que subiste ===== -->
   <section class="block" id="detalles">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">08</span>
+        <span class="num">09</span>
         <h2>Lo que he comprado por ti y lo que has subido en mi IG</h2>
       </div>
       <div class="detalles">
@@ -656,11 +731,11 @@
     </div>
   </section>
 
-  <!-- ===== 09 Deberes ===== -->
+  <!-- ===== 10 Deberes ===== -->
   <section class="block" id="deberes">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">09</span>
+        <span class="num">10</span>
         <h2>Los deberes</h2>
         <p>Tus evaluaciones de 3ro Técnico A, unidad 1 y unidad 2.</p>
       </div>
@@ -711,11 +786,11 @@
     </div>
   </section>
 
-  <!-- ===== 10 Plan de trabajo ===== -->
+  <!-- ===== 11 Plan de trabajo ===== -->
   <section class="block" id="plan">
     <div class="wrap">
       <div class="head reveal">
-        <span class="num">10</span>
+        <span class="num">11</span>
         <h2>El plan de trabajo</h2>
         <p>Para tu candidatura al Consejo Estudiantil.</p>
       </div>
