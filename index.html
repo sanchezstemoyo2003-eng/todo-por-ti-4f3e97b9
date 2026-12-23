@@ -315,6 +315,33 @@
   #music.playing { background: var(--rose); color: #fff; }
   #music.playing span { animation: beat 1.4s ease-in-out infinite; display: inline-block; }
 
+  /* visor: cualquier imagen se abre en grande al tocarla */
+  .abrible { cursor: pointer; -webkit-tap-highlight-color: rgba(226, 86, 111, .25); }
+  .abrible:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+  html.con-visor { overflow: hidden; }
+  #visor {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; background: rgba(50, 18, 30, .93); color: #fff; overflow: hidden;
+  }
+  #visor::backdrop { background: transparent; }
+  #visor .escena { position: absolute; inset: 0; display: flex; overflow: auto; overscroll-behavior: contain; padding: 64px 12px; }
+  #visor .escena img { margin: auto; display: block; flex: none; max-width: none; height: auto; object-fit: contain; border-radius: 12px; cursor: zoom-in; }
+  #visor .escena.zoom img { cursor: zoom-out; border-radius: 0; }
+  #visor button {
+    position: absolute; z-index: 2; width: 46px; height: 46px; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgba(255, 255, 255, .94); color: var(--rose-deep); font-family: inherit; font-weight: 700; font-size: 24px; line-height: 1;
+    display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+  }
+  #visor .cerrar { top: calc(10px + env(safe-area-inset-top)); right: 12px; }
+  #visor .ant, #visor .sig { bottom: calc(10px + env(safe-area-inset-bottom)); }
+  #visor .ant { left: calc(50% - 100px); }
+  #visor .sig { left: calc(50% + 54px); }
+  #visor .cuenta {
+    position: absolute; z-index: 2; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    font-weight: 700; font-size: 15px; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); white-space: nowrap;
+  }
+  #visor.una .ant, #visor.una .sig, #visor.una .cuenta { display: none; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
@@ -693,7 +720,7 @@
         <p>Para tu candidatura al Consejo Estudiantil.</p>
       </div>
       <div class="card plan reveal">
-        <img src="thumbs/plan-de-trabajo-consejo.jpg" alt="Primera página del plan de trabajo" loading="lazy">
+        <a href="docs/plan-de-trabajo-consejo.pdf" target="_blank"><img src="thumbs/plan-de-trabajo-consejo.jpg" alt="Abrir el plan de trabajo" loading="lazy"></a>
         <div>
           <h3>Plan de Trabajo del Consejo Estudiantil</h3>
           <ul>
@@ -722,6 +749,14 @@
 
 <button id="music" aria-label="Música"><span>♫</span></button>
 <audio id="song" src="media/cancion.mp3" loop preload="none"></audio>
+
+<dialog id="visor" aria-label="Imagen en grande">
+  <div class="escena"><img alt=""></div>
+  <button class="cerrar" type="button" aria-label="Cerrar">✕</button>
+  <button class="ant" type="button" aria-label="Imagen anterior">‹</button>
+  <span class="cuenta"></span>
+  <button class="sig" type="button" aria-label="Imagen siguiente">›</button>
+</dialog>
 
 <script>
   // ---------- corazones de fondo ----------
@@ -811,6 +846,90 @@
     a.innerHTML = '<img src="media/cartas/carta-' + archivo + '.webp" alt="Carta del ' + fecha + '" loading="lazy">';
     perg.appendChild(a);
   });
+
+  // ---------- visor: tocar una imagen la abre en grande ----------
+  // Las miniaturas de documentos quedan fuera: esas abren su PDF.
+  (function () {
+    const visor = document.getElementById('visor');
+    const escena = visor.querySelector('.escena');
+    const grande = escena.querySelector('img');
+    const cuenta = visor.querySelector('.cuenta');
+    const esFoto = img => { const a = img.closest('a'); return !a || /\.(webp|jpe?g|png)$/i.test(a.getAttribute('href')); };
+    const fotos = [...document.querySelectorAll('main img, #marquee img')].filter(esFoto);
+    const grupoDe = img => img.closest('.fan, #track, .pics, #marquee, section') || document.body;
+    let lista = [], i = 0;
+
+    function ajustar() {                       // entra completa en la pantalla
+      if (!grande.naturalWidth) return;
+      const w = escena.clientWidth - 24, h = escena.clientHeight - 128;
+      const k = Math.min(w / grande.naturalWidth, h / grande.naturalHeight, 1.6);
+      escena.classList.remove('zoom');
+      grande.style.width = Math.round(grande.naturalWidth * k) + 'px';
+    }
+    function ver(n) {
+      i = (n + lista.length) % lista.length;
+      grande.style.width = '0';
+      grande.src = lista[i].src; grande.alt = lista[i].alt || '';
+      if (grande.complete) ajustar();
+      cuenta.textContent = (i + 1) + ' / ' + lista.length;
+    }
+    function abrir(img) {
+      const vistas = new Set();                // la cinta repite sus fotos: una sola vez cada una
+      lista = fotos.filter(f => grupoDe(f) === grupoDe(img) && !vistas.has(f.src) && vistas.add(f.src));
+      visor.classList.toggle('una', lista.length < 2);
+      document.documentElement.classList.add('con-visor');
+      visor.showModal();
+      history.pushState({ visor: true }, '');  // el botón «atrás» del celular cierra la imagen, no la página
+      ver(lista.findIndex(f => f.src === img.src));
+    }
+    grande.addEventListener('load', ajustar);
+    addEventListener('resize', () => { if (visor.open) ajustar(); });
+    addEventListener('popstate', () => { if (visor.open) visor.close(); });
+    visor.addEventListener('close', () => {
+      document.documentElement.classList.remove('con-visor');
+      if (history.state && history.state.visor) history.back();
+    });
+
+    fotos.forEach(img => {
+      const el = img.closest('a') || img;
+      el.classList.add('abrible');
+      if (el === img && !img.closest('[aria-hidden="true"]')) { img.tabIndex = 0; img.setAttribute('role', 'button'); }
+      el.addEventListener('click', e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); abrir(img); });
+      if (el === img) img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(img); } });
+    });
+
+    visor.querySelector('.cerrar').onclick = () => visor.close();
+    visor.querySelector('.ant').onclick = () => ver(i - 1);
+    visor.querySelector('.sig').onclick = () => ver(i + 1);
+    visor.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') ver(i - 1);
+      if (e.key === 'ArrowRight') ver(i + 1);
+    });
+    escena.addEventListener('click', e => {
+      if (e.target !== grande) return visor.close();
+      if (escena.classList.contains('zoom')) return ajustar();
+      const r = grande.getBoundingClientRect();   // acercar justo donde se tocó
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      escena.classList.add('zoom');
+      grande.style.width = Math.round(Math.max(r.width * 2, Math.min(innerWidth - 24, grande.naturalWidth))) + 'px';
+      const g = grande.getBoundingClientRect();
+      escena.scrollLeft += g.left + g.width * px - innerWidth / 2;
+      escena.scrollTop += g.top + g.height * py - innerHeight / 2;
+    });
+    // deslizar con el dedo para pasar de una a otra
+    let x0 = null, y0 = 0;
+    escena.addEventListener('touchstart', e => {
+      const pellizco = window.visualViewport && visualViewport.scale > 1.05;
+      x0 = e.touches.length === 1 && !pellizco && !escena.classList.contains('zoom') ? e.touches[0].clientX : null;
+      y0 = e.touches[0].clientY;
+    }, { passive: true });
+    escena.addEventListener('touchend', e => {
+      if (x0 === null || lista.length < 2) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) ver(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  })();
 
   // ---------- aparecer al hacer scroll + índice activo ----------
   const io = new IntersectionObserver(es => es.forEach(e => {
